@@ -1,0 +1,86 @@
+Step 1: Start Jenkins
+1. Open Command Prompt (Win + R → cmd).
+2. Find the Java executable path:
+where java
+
+3. Identify a Jenkins-supported Java version (Java 21 or 25).
+4. Open File Explorer (Win + E), navigate to the Java installation folder → bin folder.
+5. Locate java.exe, right-click and select Copy as path.
+6. Open File Explorer and navigate to the folder containing jenkins.war (usually Downloads).
+7. Right-click jenkins.war and select Copy as path.
+8. Execute the following command in CMD, replacing both paths:
+"JAVA EXECUTABLE PATH" -jar "JENKINS WAR FILE PATH"
+
+
+9. Wait until the message appears:
+Jenkins is fully up and running
+
+
+10. Open a browser and enter http://localhost:8080.
+Step 2: Create a Java project
+- Create a folder named javaapp on Desktop.
+- Create a Java file named hello.java.
+Step 3: Write the Java program
+public class hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+        System.out.println("Hello, World!");
+        System.out.println("Hello, World!");
+        System.out.println("Hello, World!");
+        System.out.println("Hello, World!");
+        System.out.println("hello devops");
+    }
+}
+
+
+Step 4: Create a Pipeline Job
+1. Open Jenkins dashboard.
+2. Click New Item.
+3. Enter the job name hello-pipeline.
+4. Select Pipeline.
+5. Click OK.
+Step 5: Write the Pipeline Script
+1. Scroll down to the Pipeline section.
+2. Select Definition as Pipeline script.
+3. Enter the following code:
+pipeline {
+    agent any
+
+    stages {
+        stage("Compile") {
+            steps {
+                bat '''cd /d "folder path"
+javac hello.java'''
+            }
+        }
+
+        stage("Run") {
+            steps {
+                bat '''cd /d "folder path"
+java hello'''
+            }
+        }
+    }
+}
+
+
+Replace "folder path" with the actual location of the javaapp folder in both places.
+Step 6: Save and Execute
+1. Click Save.
+2. Open the Pipeline job.
+3. Click Build Now.
+4. Wait for execution to complete.
+Step 7: Verify Pipeline Execution
+1. Open Build History.
+2. Click the build number.
+3. Select Console Output.
+4. Verify that both Compile and Run stages execute successfully.
+Expected Output
+Hello, World!
+Hello, World!
+Hello, World!
+Hello, World!
+Hello, World!
+hello devops
+
+Finished: SUCCESS
