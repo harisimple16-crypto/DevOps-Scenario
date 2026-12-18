@@ -49,7 +49,97 @@ Part 7 – Exit the Container
 /exit
 
 
-19. If you return to the container terminal, execute:
-exit
+hands on2:
 
+Execute the following commands:
+mkdir DockerImagePractice
+cd DockerImagePractice
+
+
+Step 3 – Open Project in VS Code
+Execute:
+code .
+
+
+VS Code will open the project folder.
+Step 4 – Create HTML File
+1. Create a new file named index.html.
+2. Enter the following HTML code:
+
+
+– Create Dockerfile
+1. Create another file named Dockerfile without any extension.
+2. Enter the following instructions:
+File: Dockerfile
+
+FROM nginx
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+
+Open the VS Code terminal and execute:
+
+docker build -t student-web-image:V1 .
+
+docker images
+
+
+hands on 3:
+
+Step 4 – Create HTML File
+1. Create a file named home.html.
+
+Step 5 – Create Dockerfile
+1. Create another file named Dockerfile without any extension.
+2. Enter the following instructions:
+File: Dockerfile
+FROM nginx
+COPY home.html /usr/share/nginx/html/index.html
+EXPOSE 80
+
+tep 6 – Build Custom Docker Image
+Open VS Code terminal and execute:
+
+docker build -t hub-web-image:V1 .
+
+docker images
+
+docker run -d -p 8082:80 --name hub-web-container hub-web-image:V1
+
+docker ps
+
+Step 10 – Open Application in Browser
+Open Google Chrome and enter:
+http://localhost:8082
+
+Step 11 – Login to Docker Hub
+1. Open Docker Hub.
+2. Click Sign In.
+3. Enter your Docker Hub username and password.
+Step 12 – Login using PowerShell
+Execute:
+docker login
+
+
+Enter your Docker Hub credentials when prompted.
+
+Expected output: Login Succeeded.
+Step 13 – Tag Custom Docker Image
+Execute:
+docker tag hub-web-image:V1 hari16062006/hub-web-image:V1
+
+
+Replace hari16062006 with your Docker Hub username.
+Step 14 – Push Image to Docker Hub
+Execute:
+docker push hari16062006/hub-web-image:V1
+
+
+Docker uploads the image to your Docker Hub repository.
+Step 15 – Verify Image in Docker Hub
+1. Open Docker Hub Repositories.
+2. Navigate to My Hub → Repositories.
+3. Open hub-web-image.
+4. Verify that the image tag V1 is available.
+
+https://hub.docker.com/r/hari16062006/hub-web-image/tags
   
