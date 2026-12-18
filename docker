@@ -1,0 +1,55 @@
+Part 2 – Check Docker Installation
+5. Open Command Prompt or PowerShell.
+6. Check Docker version:
+docker --version
+
+
+Part 3 – Download Docker Images
+7. Pull the Nginx image:
+docker pull nginx
+
+
+8. Pull the Ubuntu image:
+docker pull ubuntu
+
+
+9. Pull the Python image:
+docker pull python
+
+
+10. Pull the MySQL image:
+docker pull mysql
+
+
+11. Pull the Java image:
+docker pull eclipse-temurin:21
+
+
+Note: The practical mentions Java, but the openjdk:latest tag is unavailable. Use eclipse-temurin:21 instead.
+Part 4 – Verify Downloaded Images
+12. Execute:
+docker images
+
+
+13. Verify that all five images are displayed.
+Part 5 – Create and Run Java Container
+14. Execute:
+docker run -it eclipse-temurin:21
+
+
+15. The Java interactive shell (JShell) will open.
+Part 6 – Check Java Version
+16. Execute:
+System.getProperty("java.version")
+
+
+17. Verify that the Java version is displayed.
+Part 7 – Exit the Container
+18. Exit JShell:
+/exit
+
+
+19. If you return to the container terminal, execute:
+exit
+
+  
